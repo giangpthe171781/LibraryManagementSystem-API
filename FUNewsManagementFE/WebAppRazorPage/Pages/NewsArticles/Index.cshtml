@@ -1,0 +1,278 @@
+@page
+@model FUNewsManagementSystem.Pages.NewsArticles.IndexModel
+
+@{
+    ViewData["Title"] = "News Management";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-primary">@ViewData["Title"]</h1>
+        </div>
+
+        <!-- Nút tạo mới -->
+        <div class="mb-3">
+            <a asp-page="/NewsArticles/CreatePartial" class="btn btn-success shadow-sm">➕ Create New Article</a>
+        </div>
+
+        <!-- Bảng danh sách News Articles -->
+        <div class="table-responsive shadow-sm rounded bg-white p-3">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#️⃣ No.</th>
+                        <th>📜 Title</th>
+                        <th>📰 Headline</th>
+                        <th>📖 Content</th>
+                        <th>🔗 Source</th>
+                        <th>📊 Status</th>
+                        <th class="text-center">⚡ Action</th>
+                    </tr>
+                </thead>
+                <tbody id="newsArticlesTableBody">
+                    <!-- Loading spinner -->
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <div class="mt-2">Loading news articles...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Required scripts for authentication -->
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/ajax-utils.js"></script>
+
+    <script>
+        // ========== NEWS ARTICLES AJAX MANAGEMENT ==========
+        class NewsArticlesManager {
+            constructor() {
+                this.loadNewsArticles(); // Load data on page load
+            }
+
+            // Load news articles from backend API
+            async loadNewsArticles() {
+                try {
+                    const response = await authService.apiRequest('https://localhost:7126/api/NewsArticle', {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const newsArticles = await response.json();
+                        this.renderNewsArticles(newsArticles);
+                    } else {
+                        throw new Error('Failed to load news articles');
+                    }
+                } catch (error) {
+                    console.error('Error loading news articles:', error);
+                    document.getElementById('newsArticlesTableBody').innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-danger">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Failed to load news articles. Please try again.
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+
+            // Render news articles in table
+            renderNewsArticles(newsArticles) {
+                const tbody = document.getElementById('newsArticlesTableBody');
+                
+                if (!newsArticles || newsArticles.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">
+                                <i class="bi bi-inbox"></i>
+                                No news articles found.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = newsArticles.map((article, index) => `
+                    <tr data-id="${article.newsArticleId}">
+                        <td>${index + 1}</td>
+                        <td>${article.newsTitle || ''}</td>
+                        <td>${article.headline || ''}</td>
+                        <td>
+                            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;"
+                                 title="${article.newsContent || ''}">
+                                ${article.newsContent || ''}
+                            </div>
+                        </td>
+                        <td>${article.newsSource || ''}</td>
+                        <td>
+                            <span class="badge bg-${article.newsStatus ? 'success' : 'secondary'}">
+                                ${article.newsStatus ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-sm btn-outline-primary view-details-btn"
+                                       data-id="${article.newsArticleId}">👁️ Details</button>
+                                <a href="/NewsArticles/EditPartial?id=${article.newsArticleId}" 
+                                   class="btn btn-sm btn-warning">✏️ Edit</a>
+                                <button class="btn btn-sm btn-danger delete-article-btn"
+                                       data-id="${article.newsArticleId}" 
+                                       data-title="${article.newsTitle}">🗑️ Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                // Setup event listeners for buttons
+                this.setupEventListeners();
+            }
+
+            // Setup event listeners for action buttons
+            setupEventListeners() {
+                // View details buttons
+                document.querySelectorAll('.view-details-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const articleId = e.target.getAttribute('data-id');
+                        this.viewArticleDetails(articleId);
+                    });
+                });
+
+                // Delete buttons
+                document.querySelectorAll('.delete-article-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const articleId = e.target.getAttribute('data-id');
+                        const articleTitle = e.target.getAttribute('data-title');
+                        this.deleteArticle(articleId, articleTitle);
+                    });
+                });
+            }
+
+            // View article details
+            async viewArticleDetails(articleId) {
+                try {
+                    const response = await authService.apiRequest(`https://localhost:7126/api/NewsArticle/${articleId}`, {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const article = await response.json();
+                        this.showDetailsModal(article);
+                    } else {
+                        ajaxUtils.showToast('Không thể tải chi tiết bài viết', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error loading article details:', error);
+                    ajaxUtils.showToast('Không thể tải chi tiết bài viết', 'error');
+                }
+            }
+
+            // Show details modal
+            showDetailsModal(article) {
+                const modalHtml = `
+                    <div class="modal fade" id="articleDetailsModal" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header bg-primary text-white">
+                                    <h5 class="modal-title">📜 Chi tiết bài viết</h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <strong>📜 Title:</strong>
+                                            <p>${article.newsTitle || 'N/A'}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>📰 Headline:</strong>
+                                            <p>${article.headline || 'N/A'}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>🔗 Source:</strong>
+                                            <p>${article.newsSource || 'N/A'}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>📊 Status:</strong>
+                                            <p><span class="badge bg-${article.newsStatus ? 'success' : 'secondary'}">
+                                                ${article.newsStatus ? 'Active' : 'Inactive'}
+                                            </span></p>
+                                        </div>
+                                        <div class="col-12">
+                                            <strong>📖 Content:</strong>
+                                            <p>${article.newsContent || 'N/A'}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>📅 Created Date:</strong>
+                                            <p>${article.createdDate ? new Date(article.createdDate).toLocaleDateString() : 'N/A'}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>🔄 Modified Date:</strong>
+                                            <p>${article.modifiedDate ? new Date(article.modifiedDate).toLocaleDateString() : 'N/A'}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Remove existing modal if any
+                const existingModal = document.getElementById('articleDetailsModal');
+                if (existingModal) {
+                    existingModal.remove();
+                }
+
+                // Add modal to body
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('articleDetailsModal'));
+                modal.show();
+            }
+
+            // Delete article
+            async deleteArticle(articleId, articleTitle) {
+                if (!confirm(`Bạn có chắc chắn muốn xóa bài viết "${articleTitle}"?`)) {
+                    return;
+                }
+
+                try {
+                    const response = await authService.apiRequest(`https://localhost:7126/api/NewsArticle/${articleId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response && response.ok) {
+                        ajaxUtils.showToast('Xóa bài viết thành công!', 'success');
+                        this.loadNewsArticles(); // Reload the list
+                    } else {
+                        ajaxUtils.showToast('Không thể xóa bài viết', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting article:', error);
+                    ajaxUtils.showToast('Không thể xóa bài viết', 'error');
+                }
+            }
+        }
+
+        // Initialize the manager
+        const newsArticlesManager = new NewsArticlesManager();
+    </script>
+</body>
+</html>

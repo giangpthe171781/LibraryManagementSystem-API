@@ -1,0 +1,168 @@
+@page
+@model FUNewsManagementSystem.Pages.Reports.NewDetailsModel
+@{
+    ViewData["Title"] = "News Article Details";
+}
+
+<!-- Alert messages -->
+<div id="alertContainer"></div>
+
+<!-- Loading spinner for data loading -->
+<div id="loadingSpinner" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <div class="mt-2">Loading article details...</div>
+</div>
+
+<!-- News Article Details - EXACT SAME UI AS BEFORE -->
+<div id="articleDetailsContainer" class="container py-5" style="display: none;">
+    <!-- Tiêu đề bài viết -->
+    <article class="bg-white p-4 rounded shadow-sm">
+        <header class="mb-4">
+            <h1 class="fw-bold display-5" id="newsTitle"></h1>
+            <p class="lead text-muted" id="headline"></p>
+            <div class="d-flex flex-wrap justify-content-between text-muted small">
+                <div>
+                    <span><strong>Created Date:</strong> <span id="createdDate"></span></span> |
+                    <span><strong>Update Date:</strong> <span id="modifiedDate"></span></span>
+                </div>
+                <div>
+                    <span><strong>Author: </strong> <span id="authorName"></span></span> |
+                    <span><strong>Category:</strong> <span id="categoryName"></span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Nội dung bài viết -->
+        <section class="mb-4">
+            <div class="fs-5" style="text-align: justify; line-height: 1.8;" id="newsContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Nguồn và trạng thái -->
+        <footer class="border-top pt-3 mt-4">
+            <p><strong>Source: </strong> <em id="newsSource"></em></p>
+          
+            <!-- Hiển thị Tags -->
+            <div>
+                <strong>Tags:</strong>
+                <span id="tagsContainer">
+                    <!-- Tags will be populated by JavaScript -->
+                </span>
+            </div>
+        </footer>
+
+        <!-- Nút điều hướng -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="/Reports" class="btn btn-outline-secondary">
+                ← Back
+            </a>
+        </div>
+    </article>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== NEWS ARTICLE DETAILS AJAX MANAGEMENT ==========
+    class NewsArticleDetailsManager {
+        constructor() {
+            this.articleId = this.getArticleIdFromUrl();
+            this.loadArticleDetails(); // Load article details on page load
+        }
+
+        // Get article ID from URL - SAME LOGIC AS BEFORE
+        getArticleIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Load news article details - SAME API ENDPOINT AS BEFORE
+        async loadArticleDetails() {
+            try {
+                if (!this.articleId) {
+                    throw new Error('Article ID not found');
+                }
+
+                // Load news article data - SAME API CALL AS BEFORE
+                const response = await authService.apiRequest(`https://localhost:7126/api/NewsArticle/${this.articleId}`, {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const article = await response.json();
+                    this.displayArticleDetails(article);
+                    this.showArticle();
+                } else {
+                    throw new Error('Failed to load article details');
+                }
+            } catch (error) {
+                console.error('Error loading article details:', error);
+                this.showAlert('Failed to load article details. Please try again.', 'error');
+            }
+        }
+
+        // Display news article details - SAME DATA FORMAT AS BEFORE
+        displayArticleDetails(article) {
+            // Set page title dynamically
+            document.title = `News Article Details - ${article.newsTitle || 'Unknown'}`;
+            
+            // Populate article data - EXACT SAME FORMAT AS BEFORE
+            document.getElementById('newsTitle').textContent = article.newsTitle || 'N/A';
+            document.getElementById('headline').textContent = article.headline || 'N/A';
+            
+            // Format dates - EXACT SAME FORMAT AS BEFORE
+            document.getElementById('createdDate').textContent = article.createdDate ? 
+                new Date(article.createdDate).toLocaleDateString('en-GB') : 'N/A';
+            document.getElementById('modifiedDate').textContent = article.modifiedDate ? 
+                new Date(article.modifiedDate).toLocaleDateString('en-GB') : 'N/A';
+            
+            // Author and category - SAME FORMAT AS BEFORE
+            document.getElementById('authorName').textContent = article.createdBy?.accountName || 'N/A';
+            document.getElementById('categoryName').textContent = article.category?.categoryName || 'N/A';
+            
+            // News content - SAME FORMAT AS BEFORE (Raw HTML)
+            document.getElementById('newsContent').innerHTML = article.newsContent || 'No content available';
+            
+            // News source - SAME FORMAT AS BEFORE
+            document.getElementById('newsSource').textContent = article.newsSource || 'N/A';
+            
+            // Tags - EXACT SAME STYLING AS BEFORE
+            const tagsContainer = document.getElementById('tagsContainer');
+            if (article.tags && article.tags.length > 0) {
+                tagsContainer.innerHTML = article.tags.map(tag => 
+                    `<span class="badge bg-info text-dark me-1">${tag.tagName}</span>`
+                ).join('');
+            } else {
+                tagsContainer.innerHTML = '<span class="text-muted">N/A</span>';
+            }
+        }
+
+        // Show article and hide loading spinner
+        showArticle() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('articleDetailsContainer').style.display = 'block';
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+    }
+
+    // Initialize the manager
+    const newsArticleDetailsManager = new NewsArticleDetailsManager();
+</script>
+

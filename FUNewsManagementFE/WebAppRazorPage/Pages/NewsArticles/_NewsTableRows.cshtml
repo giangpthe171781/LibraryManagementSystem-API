@@ -1,0 +1,45 @@
+@model IEnumerable<BusinessObject.Entities.NewsArticle>
+
+@foreach (var item in Model)
+{
+    <tr data-id="@item.NewsArticleId">
+        <td>@item.NewsTitle</td>
+        <td>@item.Headline</td>
+        <td>
+            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;"
+                 title="@item.NewsContent">
+                @item.NewsContent
+            </div>
+        </td>
+        <td>@item.NewsSource</td>
+        <td>
+            <span class="badge bg-@(item.NewsStatus ? "success" : "secondary")">
+                @(item.NewsStatus ? "Active" : "Inactive")
+            </span>
+        </td>
+       
+        <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+                <a href="javascript:void(0);" class="btn btn-sm btn-outline-primary details-news-btn"
+                   data-id="@item.NewsArticleId">👁️ Details</a>
+                <a href="javascript:void(0);" class="btn btn-sm btn-warning edit-news-btn"
+                   data-id="@item.NewsArticleId">✏️ Edit</a>
+                <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-news-btn"
+                   data-id="@item.NewsArticleId" data-title="@item.NewsTitle">🗑️ Delete</a>
+            </div>
+        </td>
+    </tr>
+}
+
+@if (!Model.Any())
+{
+    <tr>
+        <td colspan="6" class="text-center text-muted py-4">
+            <div class="d-flex flex-column align-items-center">
+                <i class="fas fa-search fa-3x mb-3 text-secondary"></i>
+                <h5>Không tìm thấy bài viết nào</h5>
+                <p class="mb-0">Thử thay đổi từ khóa tìm kiếm hoặc tạo bài viết mới</p>
+            </div>
+        </td>
+    </tr>
+}

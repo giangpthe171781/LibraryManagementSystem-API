@@ -1,0 +1,472 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\controller\\newsarticlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\controller\\newsarticlecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\newsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\newsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\controller\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\controller\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\mapper\\automappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\mapper\\automappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\controller\\tagcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\controller\\tagcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\controller\\systemaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\controller\\systemaccountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\services\\jwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\services\\ijwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\services\\ijwtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\tagservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\tagservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\isystemaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\isystemaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\unitofworks\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\unitofworks\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\unitofworks\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\unitofworks\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\systemaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\systemaccountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\itagservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\itagservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\inewsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\inewsarticleservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\bll\\service\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{47159053-A83F-43C6-9C46-15981542EA65}|BLL\\BusinessLogicLayer.csproj|solutionrelative:bll\\service\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3CF8873-BDAB-40F5-A535-63CC82C8B716}|DataAccessLayer\\DataAccessLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\dataaccesslayer\\funewsmanagement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3CF8873-BDAB-40F5-A535-63CC82C8B716}|DataAccessLayer\\DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\funewsmanagement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F95A8881-CAF4-4A3C-94D4-A55574D1853C}|BusinessObject\\BusinessObject.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\businessobject\\entities\\ientity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F95A8881-CAF4-4A3C-94D4-A55574D1853C}|BusinessObject\\BusinessObject.csproj|solutionrelative:businessobject\\entities\\ientity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F95A8881-CAF4-4A3C-94D4-A55574D1853C}|BusinessObject\\BusinessObject.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\businessobject\\model\\loginmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F95A8881-CAF4-4A3C-94D4-A55574D1853C}|BusinessObject\\BusinessObject.csproj|solutionrelative:businessobject\\model\\loginmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\apil.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\apil.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E3CF8873-BDAB-40F5-A535-63CC82C8B716}|DataAccessLayer\\DataAccessLayer.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\dataaccesslayer\\repository\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E3CF8873-BDAB-40F5-A535-63CC82C8B716}|DataAccessLayer\\DataAccessLayer.csproj|solutionrelative:dataaccesslayer\\repository\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\configuration\\servicecollectionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\configuration\\servicecollectionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementsystembe\\apil\\webappapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{CB2A7A8E-22B6-409C-8F11-B460B277EC7A}|APIL\\WebAppAPI.csproj|solutionrelative:apil\\webappapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AutoMappingProfile.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Mapper\\AutoMappingProfile.cs",
+              "RelativeDocumentMoniker": "APIL\\Mapper\\AutoMappingProfile.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Mapper\\AutoMappingProfile.cs",
+              "RelativeToolTip": "APIL\\Mapper\\AutoMappingProfile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T01:40:14.651Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\appsettings.json",
+              "RelativeDocumentMoniker": "APIL\\appsettings.json",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\appsettings.json",
+              "RelativeToolTip": "APIL\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T00:58:11.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CategoryController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\CategoryController.cs",
+              "RelativeDocumentMoniker": "APIL\\Controller\\CategoryController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\CategoryController.cs",
+              "RelativeToolTip": "APIL\\Controller\\CategoryController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwBsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:29:14.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NewsArticleController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\NewsArticleController.cs",
+              "RelativeDocumentMoniker": "APIL\\Controller\\NewsArticleController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\NewsArticleController.cs",
+              "RelativeToolTip": "APIL\\Controller\\NewsArticleController.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAowE4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:29:15.18Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NewsArticleService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\NewsArticleService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\NewsArticleService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\NewsArticleService.cs",
+              "RelativeToolTip": "BLL\\Service\\NewsArticleService.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAUwGwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:11.075Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Program.cs",
+              "RelativeDocumentMoniker": "APIL\\Program.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Program.cs",
+              "RelativeToolTip": "APIL\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T01:10:39.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TagController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\TagController.cs",
+              "RelativeDocumentMoniker": "APIL\\Controller\\TagController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\TagController.cs",
+              "RelativeToolTip": "APIL\\Controller\\TagController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwD0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:28:49.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SystemAccountController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\SystemAccountController.cs",
+              "RelativeDocumentMoniker": "APIL\\Controller\\SystemAccountController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\SystemAccountController.cs",
+              "RelativeToolTip": "APIL\\Controller\\SystemAccountController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAkwFIAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:28:50.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\AuthController.cs",
+              "RelativeDocumentMoniker": "APIL\\Controller\\AuthController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Controller\\AuthController.cs",
+              "RelativeToolTip": "APIL\\Controller\\AuthController.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAwC0AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T08:04:51.021Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "JwtService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Services\\JwtService.cs",
+              "RelativeDocumentMoniker": "APIL\\Services\\JwtService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Services\\JwtService.cs",
+              "RelativeToolTip": "APIL\\Services\\JwtService.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAkwGUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T06:55:50.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IJwtService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Services\\IJwtService.cs",
+              "RelativeDocumentMoniker": "APIL\\Services\\IJwtService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Services\\IJwtService.cs",
+              "RelativeToolTip": "APIL\\Services\\IJwtService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T08:04:49.363Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TagService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\TagService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\TagService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\TagService.cs",
+              "RelativeToolTip": "BLL\\Service\\TagService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:15.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "UnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\UnitOfWorks\\UnitOfWork.cs",
+              "RelativeDocumentMoniker": "BLL\\UnitOfWorks\\UnitOfWork.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\UnitOfWorks\\UnitOfWork.cs",
+              "RelativeToolTip": "BLL\\UnitOfWorks\\UnitOfWork.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:50:59.946Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "IUnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\UnitOfWorks\\IUnitOfWork.cs",
+              "RelativeDocumentMoniker": "BLL\\UnitOfWorks\\IUnitOfWork.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\UnitOfWorks\\IUnitOfWork.cs",
+              "RelativeToolTip": "BLL\\UnitOfWorks\\IUnitOfWork.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T00:57:58.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ISystemAccountService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ISystemAccountService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\ISystemAccountService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ISystemAccountService.cs",
+              "RelativeToolTip": "BLL\\Service\\ISystemAccountService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:33:19.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SystemAccountService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\SystemAccountService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\SystemAccountService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\SystemAccountService.cs",
+              "RelativeToolTip": "BLL\\Service\\SystemAccountService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:13.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ITagService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ITagService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\ITagService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ITagService.cs",
+              "RelativeToolTip": "BLL\\Service\\ITagService.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:33:18.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "INewsArticleService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\INewsArticleService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\INewsArticleService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\INewsArticleService.cs",
+              "RelativeToolTip": "BLL\\Service\\INewsArticleService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:08.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ICategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ICategoryService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\ICategoryService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\ICategoryService.cs",
+              "RelativeToolTip": "BLL\\Service\\ICategoryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:07.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "CategoryService.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\CategoryService.cs",
+              "RelativeDocumentMoniker": "BLL\\Service\\CategoryService.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BLL\\Service\\CategoryService.cs",
+              "RelativeToolTip": "BLL\\Service\\CategoryService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-04T09:51:08.231Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "LoginModel.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BusinessObject\\Model\\LoginModel.cs",
+              "RelativeDocumentMoniker": "BusinessObject\\Model\\LoginModel.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BusinessObject\\Model\\LoginModel.cs",
+              "RelativeToolTip": "BusinessObject\\Model\\LoginModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T01:21:07.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "APIL.http",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\APIL.http",
+              "RelativeDocumentMoniker": "APIL\\APIL.http",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\APIL.http",
+              "RelativeToolTip": "APIL\\APIL.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2025-06-12T01:40:03.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "IEntity.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BusinessObject\\Entities\\IEntity.cs",
+              "RelativeDocumentMoniker": "BusinessObject\\Entities\\IEntity.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\BusinessObject\\Entities\\IEntity.cs",
+              "RelativeToolTip": "BusinessObject\\Entities\\IEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:13:11.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FUNewsManagement.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\DataAccessLayer\\FUNewsManagement.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\FUNewsManagement.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\DataAccessLayer\\FUNewsManagement.cs",
+              "RelativeToolTip": "DataAccessLayer\\FUNewsManagement.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCEAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T01:11:02.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "GenericRepository.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\DataAccessLayer\\Repository\\GenericRepository.cs",
+              "RelativeDocumentMoniker": "DataAccessLayer\\Repository\\GenericRepository.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\DataAccessLayer\\Repository\\GenericRepository.cs",
+              "RelativeToolTip": "DataAccessLayer\\Repository\\GenericRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:19:06.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ServiceCollectionExtension.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Configuration\\ServiceCollectionExtension.cs",
+              "RelativeDocumentMoniker": "APIL\\Configuration\\ServiceCollectionExtension.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Configuration\\ServiceCollectionExtension.cs",
+              "RelativeToolTip": "APIL\\Configuration\\ServiceCollectionExtension.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T01:40:27.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "APIL\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\Properties\\launchSettings.json",
+              "RelativeToolTip": "APIL\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T01:07:14.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "WebAppAPI.csproj",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\WebAppAPI.csproj",
+              "RelativeDocumentMoniker": "APIL\\WebAppAPI.csproj",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementSystemBE\\APIL\\WebAppAPI.csproj",
+              "RelativeToolTip": "APIL\\WebAppAPI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-06-12T00:58:01.659Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

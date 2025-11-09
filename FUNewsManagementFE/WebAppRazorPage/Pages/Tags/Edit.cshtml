@@ -1,0 +1,204 @@
+@page
+@model FUNewsManagementSystem.Pages.Tags.EditModel
+
+@{
+    ViewData["Title"] = "Edit Tag";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">✏️ Edit Tag</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Alert messages -->
+                    <div id="alertContainer"></div>
+
+                    <!-- Loading spinner -->
+                    <div id="loadingSpinner" class="text-center py-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div class="mt-2">Loading tag...</div>
+                    </div>
+
+                    <form id="editTagForm" style="display: none;">
+                        <input type="hidden" id="tagId" />
+
+                        <div class="mb-3">
+                            <label for="tagName" class="form-label fw-bold">📛 Tag Name</label>
+                            <input type="text" id="tagName" class="form-control" placeholder="Enter tag name..." required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tagNote" class="form-label fw-bold">📝 Note</label>
+                            <input type="text" id="tagNote" class="form-control" placeholder="Enter a note..." />
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="button" id="backBtn" class="btn btn-outline-secondary">⬅️ Back to List</button>
+                            <button type="submit" class="btn btn-primary">
+                                <span id="saveButtonText">💾 Save</span>
+                                <span id="saveButtonSpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== EDIT TAG AJAX MANAGEMENT ==========
+    class EditTagManager {
+        constructor() {
+            this.tagId = this.getTagIdFromUrl();
+            this.init();
+            this.loadTagData(); // Load tag data on page load
+        }
+
+        init() {
+            // Setup form submission
+            document.getElementById('editTagForm').addEventListener('submit', this.handleSubmit.bind(this));
+            
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Tags';
+            });
+        }
+
+        // Get tag ID from URL
+        getTagIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id') || window.location.pathname.split('/').pop();
+        }
+
+        // Load tag data
+        async loadTagData() {
+            try {
+                if (!this.tagId) {
+                    throw new Error('Tag ID not found');
+                }
+
+                // Load tag data
+                const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${this.tagId}`, {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const tag = await response.json();
+                    this.populateForm(tag);
+                    this.showForm();
+                } else {
+                    throw new Error('Failed to load tag data');
+                }
+            } catch (error) {
+                console.error('Error loading tag data:', error);
+                this.showAlert('Failed to load tag data. Please try again.', 'error');
+            }
+        }
+
+        // Populate form with tag data
+        populateForm(tag) {
+            document.getElementById('tagId').value = tag.tagId;
+            document.getElementById('tagName').value = tag.tagName || '';
+            document.getElementById('tagNote').value = tag.note || '';
+        }
+
+        // Show form and hide loading spinner
+        showForm() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('editTagForm').style.display = 'block';
+        }
+
+        // Handle form submission
+        async handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitButton = document.querySelector('button[type="submit"]');
+            const saveButtonText = document.getElementById('saveButtonText');
+            const saveButtonSpinner = document.getElementById('saveButtonSpinner');
+            
+            // Show loading state
+            submitButton.disabled = true;
+            saveButtonText.style.display = 'none';
+            saveButtonSpinner.style.display = 'inline-block';
+
+            try {
+                const tagId = document.getElementById('tagId').value;
+                const tagName = document.getElementById('tagName').value.trim();
+                const tagNote = document.getElementById('tagNote').value.trim();
+
+                // Validate required fields
+                if (!tagName) {
+                    throw new Error('Tag name is required');
+                }
+
+                // Prepare tag data
+                const tagData = {
+                    tagId: parseInt(tagId),
+                    tagName: tagName,
+                    note: tagNote || null
+                };
+
+                // Update tag
+                const response = await authService.apiRequest('https://localhost:7126/api/Tag', {
+                    method: 'PUT',
+                    body: JSON.stringify(tagData)
+                });
+
+                if (response && response.ok) {
+                    this.showAlert('Tag updated successfully! 🎉', 'success');
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = '/Tags';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to update tag');
+                }
+            } catch (error) {
+                console.error('Error updating tag:', error);
+                this.showAlert(error.message || 'Error updating tag', 'error');
+            } finally {
+                // Reset button state
+                submitButton.disabled = false;
+                saveButtonText.style.display = 'inline';
+                saveButtonSpinner.style.display = 'none';
+            }
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    const alert = alertContainer.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+    }
+
+    // Initialize the manager
+    const editTagManager = new EditTagManager();
+</script>

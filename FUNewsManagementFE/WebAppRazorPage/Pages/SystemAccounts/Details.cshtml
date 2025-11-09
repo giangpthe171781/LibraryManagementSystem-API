@@ -1,0 +1,131 @@
+@page
+@model FUNewsManagementSystem.Pages.SystemAccounts.DetailsModel
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<!-- Alert messages -->
+<div id="alertContainer"></div>
+
+<!-- Loading spinner for data loading -->
+<div id="loadingSpinner" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <div class="mt-2">Loading account details...</div>
+</div>
+
+<!-- Account Details Card - EXACT SAME UI AS BEFORE -->
+<div id="accountDetailsCard" class="container py-5" style="display: none;">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">👤 Account Details</h3>
+            <a href="/SystemAccounts" class="btn btn-light btn-sm">🔙 Back to List</a>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3"> ID</dt>
+                <dd class="col-sm-9 fw-semibold" id="accountId"></dd>
+                <dt class="col-sm-3">👤 Name</dt>
+                <dd class="col-sm-9 fw-semibold" id="accountName"></dd>
+
+                <dt class="col-sm-3">📧 Email</dt>
+                <dd class="col-sm-9 fw-semibold" id="accountEmail"></dd>
+
+                <dt class="col-sm-3">🛡️ Role</dt>
+                <dd class="col-sm-9" id="accountRole">
+                    <!-- Role badge will be populated by JavaScript -->
+                </dd>
+
+                <dt class="col-sm-3">🔒 Password</dt>
+                <dd class="col-sm-9 text-muted"> ********</dd>
+            </dl>
+        </div>
+     
+    </div>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== SYSTEM ACCOUNT DETAILS AJAX MANAGEMENT ==========
+    class SystemAccountDetailsManager {
+        constructor() {
+            this.accountId = this.getAccountIdFromUrl();
+            this.loadAccountDetails(); // Load account details on page load
+        }
+
+        // Get account ID from URL - SAME LOGIC AS BEFORE
+        getAccountIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Load system account details - SAME API ENDPOINT AS BEFORE
+        async loadAccountDetails() {
+            try {
+                if (!this.accountId) {
+                    throw new Error('Account ID not found');
+                }
+
+                // Load system account data - SAME API CALL AS BEFORE
+                const response = await authService.apiRequest(`https://localhost:7126/api/SystemAccount/${this.accountId}`, {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const account = await response.json();
+                    this.displayAccountDetails(account);
+                    this.showCard();
+                } else {
+                    throw new Error('Failed to load account details');
+                }
+            } catch (error) {
+                console.error('Error loading account details:', error);
+                this.showAlert('Failed to load account details. Please try again.', 'error');
+            }
+        }
+
+        // Display system account details - SAME DATA FORMAT AS BEFORE
+        displayAccountDetails(account) {
+            // Populate account data - EXACT SAME FORMAT AS BEFORE
+            document.getElementById('accountId').textContent = account.accountId || 'N/A';
+            document.getElementById('accountName').textContent = account.accountName || 'N/A';
+            document.getElementById('accountEmail').textContent = account.accountEmail || 'N/A';
+            
+            // Role with badge - EXACT SAME STYLING AS BEFORE
+            const roleElement = document.getElementById('accountRole');
+            if (account.accountRole === 1) {
+                roleElement.innerHTML = '<span class="badge bg-primary fs-6">Admin</span>';
+            } else {
+                roleElement.innerHTML = '<span class="badge bg-secondary fs-6">Staff</span>';
+            }
+        }
+
+        // Show card and hide loading spinner
+        showCard() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('accountDetailsCard').style.display = 'block';
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+    }
+
+    // Initialize the manager
+    const systemAccountDetailsManager = new SystemAccountDetailsManager();
+</script>
+

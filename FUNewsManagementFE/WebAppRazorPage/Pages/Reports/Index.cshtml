@@ -1,0 +1,302 @@
+@page
+@model FUNewsManagementSystem.Pages.Reports.IndexModel
+@{
+    ViewData["Title"] = "FPT University News";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-5">📢 FPT University News</h1>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label for="startDate" class="form-label">📅 Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+            </div>
+            <div class="col-md-4">
+                <label for="endDate" class="form-label">📅 End Date</label>
+                <input type="date" id="endDate" class="form-control">
+            </div>
+            <div class="col-md-4 align-self-end">
+                <button type="button" id="filterBtn" class="btn btn-primary">
+                    🔍 Filter
+                </button>
+                <button type="button" id="exportBtn" class="btn btn-success">
+                    📄 Export Report
+                </button>
+            </div>
+        </div>
+        <div class="container py-4">
+            <div> 
+                <h2 id="articleCount">Number of articles: <span class="spinner-border spinner-border-sm"></span></h2>
+            </div>
+        </div>
+
+        <div class="container mt-4">
+            <h3 class="mb-3">📊 News Articles Statistics</h3>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="col-md-6">
+                    <canvas id="staffChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="newsArticlesContainer" class="row g-4">
+            <!-- Loading spinner -->
+            <div class="col-12 text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2">Loading news articles...</div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/ajax-utils.js"></script>
+
+    <script>
+        // ========== REPORTS AJAX MANAGEMENT ==========
+        class ReportsManager {
+            constructor() {
+                this.categoryChart = null;
+                this.staffChart = null;
+                this.init();
+                this.loadReportsData(); // Load data on page load
+            }
+
+            init() {
+                // Setup filter button
+                document.getElementById('filterBtn').addEventListener('click', () => {
+                    this.loadReportsData();
+                });
+
+                // Setup export button
+                document.getElementById('exportBtn').addEventListener('click', () => {
+                    this.exportReport();
+                });
+            }
+
+            // Load reports data from backend API
+            async loadReportsData() {
+                try {
+                    const startDate = document.getElementById('startDate').value;
+                    const endDate = document.getElementById('endDate').value;
+
+                    // Load news articles
+                    const articlesResponse = await authService.apiRequest('https://localhost:7126/api/NewsArticle', {
+                        method: 'GET'
+                    });
+
+                    if (articlesResponse && articlesResponse.ok) {
+                        let articles = await articlesResponse.json();
+                        
+                        // Apply date filters
+                        if (startDate) {
+                            articles = articles.filter(a => new Date(a.createdDate) >= new Date(startDate));
+                        }
+                        if (endDate) {
+                            articles = articles.filter(a => new Date(a.createdDate) <= new Date(endDate));
+                        }
+
+                        // Update article count
+                        document.getElementById('articleCount').innerHTML = `Number of articles: ${articles.length}`;
+
+                        // Render articles
+                        this.renderNewsArticles(articles);
+
+                        // Load and render charts
+                        await this.loadChartsData(articles);
+                    } else {
+                        throw new Error('Failed to load articles');
+                    }
+                } catch (error) {
+                    console.error('Error loading reports data:', error);
+                    document.getElementById('articleCount').innerHTML = 'Number of articles: Error loading data';
+                    document.getElementById('newsArticlesContainer').innerHTML = `
+                        <div class="col-12 text-center py-4 text-danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Failed to load reports data. Please try again.
+                        </div>
+                    `;
+                }
+            }
+
+            // Render news articles
+            renderNewsArticles(articles) {
+                const container = document.getElementById('newsArticlesContainer');
+                
+                if (!articles || articles.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12 text-center py-4 text-muted">
+                            <i class="bi bi-inbox"></i>
+                            No articles found for the selected period.
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = articles.map(article => {
+                    const createdDate = new Date(article.createdDate).toLocaleDateString('en-GB');
+                    const content = article.newsContent ? 
+                        (article.newsContent.length > 150 ? 
+                            article.newsContent.substring(0, 150) + '...' : 
+                            article.newsContent) : '';
+                    
+                    return `
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card shadow-sm h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">
+                                        <a href="/Reports/NewDetails?id=${article.newsArticleId}" class="text-decoration-none text-dark">
+                                            ${article.newsTitle || 'Untitled'}
+                                        </a>
+                                    </h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">${article.headline || ''}</h6>
+                                    <p class="card-text flex-grow-1">
+                                        ${content}
+                                    </p>
+                                </div>
+                                <div class="card-footer text-muted text-end">
+                                    🕒 Created: ${createdDate}
+                                    <div class="badge bg-${article.newsStatus ? 'success' : 'secondary'}">
+                                        ${article.newsStatus ? 'Active' : 'Inactive'}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Load and render charts data
+            async loadChartsData(articles) {
+                try {
+                    // Load categories
+                    const categoriesResponse = await authService.apiRequest('https://localhost:7126/api/Category', {
+                        method: 'GET'
+                    });
+
+                    // Load staff accounts
+                    const staffResponse = await authService.apiRequest('https://localhost:7126/api/SystemAccount', {
+                        method: 'GET'
+                    });
+
+                    if (categoriesResponse && categoriesResponse.ok && staffResponse && staffResponse.ok) {
+                        const categories = await categoriesResponse.json();
+                        const staff = await staffResponse.json();
+
+                        // Prepare category stats
+                        const categoryStats = categories.map(cat => ({
+                            name: cat.categoryName,
+                            count: articles.filter(a => a.categoryId === cat.categoryId).length
+                        }));
+
+                        // Prepare staff stats
+                        const staffStats = staff.map(s => ({
+                            name: s.accountName,
+                            count: articles.filter(a => a.createdById === s.accountId).length
+                        })).filter(s => s.count > 0); // Only show staff with articles
+
+                        // Render charts
+                        this.renderCharts(categoryStats, staffStats);
+                    }
+                } catch (error) {
+                    console.error('Error loading charts data:', error);
+                }
+            }
+
+            // Render charts
+            renderCharts(categoryStats, staffStats) {
+                // Destroy existing charts
+                if (this.categoryChart) {
+                    this.categoryChart.destroy();
+                }
+                if (this.staffChart) {
+                    this.staffChart.destroy();
+                }
+
+                // Category chart
+                const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+                this.categoryChart = new Chart(categoryCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: categoryStats.map(c => c.name),
+                        datasets: [{
+                            label: 'Number of Articles',
+                            data: categoryStats.map(c => c.count),
+                            backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+
+                // Staff chart
+                const staffCtx = document.getElementById('staffChart').getContext('2d');
+                this.staffChart = new Chart(staffCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: staffStats.map(s => s.name),
+                        datasets: [{
+                            label: 'Articles by Staff',
+                            data: staffStats.map(s => s.count),
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4CAF50', '#BA68C8'],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        aspectRatio: 1
+                    }
+                });
+            }
+
+            // Export report functionality
+            exportReport() {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                
+                // For now, show a simple alert - in a real implementation, you'd call an API
+                alert(`Export functionality would generate a PDF report for period: ${startDate || 'All'} to ${endDate || 'All'}`);
+            }
+        }
+
+        // Initialize the manager
+        const reportsManager = new ReportsManager();
+    </script>
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

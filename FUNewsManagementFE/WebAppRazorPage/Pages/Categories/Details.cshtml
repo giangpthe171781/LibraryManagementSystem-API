@@ -1,0 +1,165 @@
+@page
+@model FUNewsManagementSystem.Pages.Categories.DetailsModel
+
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📂 Category Details</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <!-- Alert messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Loading spinner -->
+            <div id="loadingSpinner" class="text-center py-3">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2">Loading category details...</div>
+            </div>
+
+            <!-- Category details table -->
+            <div id="categoryDetails" style="display: none;">
+                <table class="table table-bordered table-hover">
+                    <tbody>
+                        <tr>
+                            <th class="col-sm-4">📛 Name</th>
+                            <td id="categoryName"></td>
+                        </tr>
+                        <tr>
+                            <th>📝 Description</th>
+                            <td id="categoryDescription"></td>
+                        </tr>
+                        <tr>
+                            <th>✅ Status</th>
+                            <td id="categoryStatus"></td>
+                        </tr>
+                        <tr>
+                            <th>🔗 Parent Category</th>
+                            <td id="parentCategoryName"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3 text-center">
+        <button type="button" id="backBtn" class="btn btn-secondary">
+            🔙 Back to List
+        </button>
+    </div>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== CATEGORY DETAILS AJAX MANAGEMENT ==========
+    class CategoryDetailsManager {
+        constructor() {
+            this.categoryId = this.getCategoryIdFromUrl();
+            this.init();
+            this.loadCategoryData(); // Load category data on page load
+        }
+
+        init() {
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Categories';
+            });
+        }
+
+        // Get category ID from URL
+        getCategoryIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id') || window.location.pathname.split('/').pop();
+        }
+
+        // Load category data - SAME API ENDPOINT AS BEFORE
+        async loadCategoryData() {
+            try {
+                if (!this.categoryId) {
+                    throw new Error('Category ID not found');
+                }
+
+                // Load category data and parent categories - SAME API CALLS AS BEFORE
+                const [categoryResponse, parentCategoriesResponse] = await Promise.all([
+                    authService.apiRequest(`https://localhost:7126/api/Category/${this.categoryId}`, {
+                        method: 'GET'
+                    }),
+                    authService.apiRequest('https://localhost:7126/api/Category/active', {
+                        method: 'GET'
+                    })
+                ]);
+
+                if (categoryResponse && categoryResponse.ok) {
+                    const category = await categoryResponse.json();
+                    let parentCategories = [];
+                    
+                    if (parentCategoriesResponse && parentCategoriesResponse.ok) {
+                        parentCategories = await parentCategoriesResponse.json();
+                    }
+                    
+                    this.populateDetails(category, parentCategories);
+                    this.showDetails();
+                } else {
+                    throw new Error('Failed to load category data');
+                }
+            } catch (error) {
+                console.error('Error loading category data:', error);
+                this.showAlert('Failed to load category data. Please try again.', 'error');
+            }
+        }
+
+        // Populate category details - SAME DATA FORMAT AS BEFORE
+        populateDetails(category, parentCategories) {
+            document.getElementById('categoryName').textContent = category.categoryName || 'N/A';
+            document.getElementById('categoryDescription').textContent = category.categoryDesciption || 'N/A'; // Note: keeping typo from backend
+            
+            // Status badge - SAME STYLING AS BEFORE
+            const statusElement = document.getElementById('categoryStatus');
+            if (category.isActive) {
+                statusElement.innerHTML = '<span class="badge bg-success">Active</span>';
+            } else {
+                statusElement.innerHTML = '<span class="badge bg-danger">Inactive</span>';
+            }
+            
+            // Parent category - SAME LOGIC AS BEFORE
+            const parentElement = document.getElementById('parentCategoryName');
+            const parentCategory = parentCategories.find(p => p.categoryId === category.parentCategoryId);
+            if (parentCategory) {
+                parentElement.innerHTML = `<span class="text-primary">${parentCategory.categoryName}</span>`;
+            } else {
+                parentElement.innerHTML = '<span class="text-muted fst-italic">No Parent Category</span>';
+            }
+        }
+
+        // Show details and hide loading spinner
+        showDetails() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('categoryDetails').style.display = 'block';
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+    }
+
+    // Initialize the manager
+    const categoryDetailsManager = new CategoryDetailsManager();
+</script>

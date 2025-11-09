@@ -1,0 +1,165 @@
+@page
+@model FUNewsManagementSystem.Pages.Tags.CreateModel
+
+@{
+    ViewData["Title"] = "Create Tag";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">➕ Create New Tag</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Alert messages -->
+                    <div id="alertContainer"></div>
+
+                    <form id="createTagForm">
+                        <div class="mb-3">
+                            <label for="tagName" class="form-label fw-bold">Tag Name</label>
+                            <input type="text" id="tagName" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tagNote" class="form-label fw-bold">Note</label>
+                            <input type="text" id="tagNote" class="form-control" />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <span id="createButtonText">💾 Create</span>
+                                <span id="createButtonSpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="button" id="backBtn" class="btn btn-outline-secondary">⬅️ Back to List</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== CREATE TAG AJAX MANAGEMENT ==========
+    class CreateTagManager {
+        constructor() {
+            this.init();
+        }
+
+        init() {
+            // Setup form submission
+            document.getElementById('createTagForm').addEventListener('submit', this.handleSubmit.bind(this));
+            
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Tags';
+            });
+        }
+
+        // Handle form submission
+        async handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitButton = document.querySelector('button[type="submit"]');
+            const createButtonText = document.getElementById('createButtonText');
+            const createButtonSpinner = document.getElementById('createButtonSpinner');
+            
+            // Show loading state
+            submitButton.disabled = true;
+            createButtonText.style.display = 'none';
+            createButtonSpinner.style.display = 'inline-block';
+
+            try {
+                const tagName = document.getElementById('tagName').value.trim();
+                const tagNote = document.getElementById('tagNote').value.trim();
+
+                // Validate required fields
+                if (!tagName) {
+                    throw new Error('Tag name is required');
+                }
+
+                // Get the next available TagId
+                const maxIdResponse = await authService.apiRequest('https://localhost:7126/api/Tag/MaxId', {
+                    method: 'GET'
+                });
+
+                if (!maxIdResponse || !maxIdResponse.ok) {
+                    throw new Error('Failed to get next tag ID');
+                }
+
+                const maxId = await maxIdResponse.json();
+                const nextTagId = (maxId || 0) + 1;
+
+                // Prepare tag data
+                const tagData = {
+                    tagId: nextTagId,
+                    tagName: tagName,
+                    note: tagNote || null
+                };
+
+                // Create tag
+                const response = await authService.apiRequest('https://localhost:7126/api/Tag', {
+                    method: 'POST',
+                    body: JSON.stringify(tagData)
+                });
+
+                if (response && response.ok) {
+                    this.showAlert('Tag created successfully! 🎉', 'success');
+                    
+                    // Clear form
+                    document.getElementById('createTagForm').reset();
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = '/Tags';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to create tag');
+                }
+            } catch (error) {
+                console.error('Error creating tag:', error);
+                this.showAlert(error.message || 'Error creating tag', 'error');
+            } finally {
+                // Reset button state
+                submitButton.disabled = false;
+                createButtonText.style.display = 'inline';
+                createButtonSpinner.style.display = 'none';
+            }
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    const alert = alertContainer.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+    }
+
+    // Initialize the manager
+    const createTagManager = new CreateTagManager();
+</script>

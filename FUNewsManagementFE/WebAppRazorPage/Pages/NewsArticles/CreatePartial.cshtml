@@ -1,0 +1,286 @@
+@page
+@model FUNewsManagementSystem.Pages.NewsArticles.CreatePartialModel
+@{
+    Layout = null;
+}
+
+<!-- Custom Styles -->
+<style>
+    .create-form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        padding: 30px;
+        border: 1px solid #e9ecef;
+    }
+    .form-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px 15px 0 0;
+        margin: -30px -30px 30px -30px;
+        text-align: center;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+    .tags-section {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        border: 1px solid #e9ecef;
+    }
+    .form-check-inline {
+        margin-right: 20px;
+        margin-bottom: 10px;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="create-form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h3 class="mb-0">✨ Create New News Article</h3>
+            <p class="mb-0 mt-2 opacity-75">Fill in the details to create a new article</p>
+        </div>
+
+        <!-- Alert messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Loading spinner for data loading -->
+        <div id="loadingSpinner" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div class="mt-3 h5 text-muted">Loading form data...</div>
+        </div>
+
+        <form id="createNewsArticleForm" style="display: none;">
+            <div class="mb-3">
+                <label for="newsTitle" class="form-label">📝 News Title</label>
+                <input type="text" id="newsTitle" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="headline" class="form-label">📰 Headline</label>
+                <input type="text" id="headline" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="newsContent" class="form-label">📄 Content</label>
+                <textarea id="newsContent" class="form-control" rows="10" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="newsSource" class="form-label">🔗 Source</label>
+                <input type="text" id="newsSource" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="categoryId" class="form-label">📂 Category</label>
+                <select id="categoryId" class="form-select" required>
+                    <option value="">-- Select Category --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="newsStatus" class="form-label">📌 News Status</label>
+                <select id="newsStatus" class="form-select" required>
+                    <option value="true">✅ Active</option>
+                    <option value="false">⛔ Inactive</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">🏷️ Tags</label>
+                <div class="tags-section">
+                    <div id="tagsContainer">
+                        <!-- Tags will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 mt-4">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-2"></i>Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <span id="createButtonText">
+                        <i class="bi bi-plus-lg me-2"></i>Create Article
+                    </span>
+                    <span id="createButtonSpinner" class="spinner-border spinner-border-sm me-2" style="display: none;"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script>
+    class CreateNewsArticleManager {
+        constructor() {
+            this.init();
+            this.loadFormData();
+        }
+
+        init() {
+            document.getElementById('createNewsArticleForm')
+                .addEventListener('submit', this.handleSubmit.bind(this));
+        }
+
+        async loadFormData() {
+            try {
+                const [categories, tags] = await Promise.all([
+                    ApiHelper.get('/Category/active'),
+                    ApiHelper.get('/Tag')
+                ]);
+
+                this.populateCategories(categories);
+                this.populateTags(tags);
+                this.showForm();
+            } catch (error) {
+                this.showAlert('Failed to load form data.', 'error');
+            }
+        }
+
+        populateCategories(categories) {
+            const select = document.getElementById('categoryId');
+            select.innerHTML = '<option value="">-- Select Category --</option>';
+            categories.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.categoryId || c.id || c.CategoryId;
+                opt.textContent = c.categoryName || c.name || c.CategoryName;
+                select.appendChild(opt);
+            });
+        }
+
+        populateTags(tags) {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            tags.forEach(t => {
+                const tagId = t.tagId || t.id || t.TagId;
+                const tagName = t.tagName || t.name || t.TagName;
+                const div = document.createElement('div');
+                div.className = 'form-check form-check-inline';
+                div.innerHTML = `
+                        <input class="form-check-input" type="checkbox" name="TagIds" value="${tagId}" id="tag_${tagId}">
+                        <label class="form-check-label" for="tag_${tagId}">${tagName}</label>
+                    `;
+                container.appendChild(div);
+            });
+        }
+
+        showForm() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('createNewsArticleForm').style.display = 'block';
+        }
+
+        async handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            document.getElementById('createButtonText').style.display = 'none';
+            document.getElementById('createButtonSpinner').style.display = 'inline-block';
+
+            try {
+                const userInfo = authService.getUserInfo();
+                if (!userInfo?.id) throw new Error('Missing user info');
+
+                const model = {
+                    NewsArticle: {
+                        newsArticleId: this.generateNewsArticleId(),
+                        newsTitle: document.getElementById('newsTitle').value.trim(),
+                        headline: document.getElementById('headline').value.trim(),
+                        newsContent: document.getElementById('newsContent').value.trim(),
+                        newsSource: document.getElementById('newsSource').value.trim(),
+                        categoryId: parseInt(document.getElementById('categoryId').value),
+                        newsStatus: document.getElementById('newsStatus').value === 'true',
+                        createdById: parseInt(userInfo.accountId),
+                        updatedById: parseInt(userInfo.accountId),
+                        createdDate: new Date().toISOString(),
+                        modifiedDate: new Date().toISOString()
+                    },
+                    TagIds: Array.from(document.querySelectorAll('input[name="TagIds"]:checked')).map(cb => parseInt(cb.value))
+                };
+
+                const result = await authService.apiRequest('https://localhost:7126/api/NewsArticle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(model)
+                });
+
+                if (result) {
+                    this.showAlert('News article created successfully! Redirecting...', 'success');
+                    e.target.reset();
+                    setTimeout(() => {
+                        window.location.href = '/NewsArticles/Index';
+                    }, 1500); // delay 1.5 giây để hiển thị thông báo
+                }
+                else {
+                    throw new Error('Create failed');
+                }
+            } catch (err) {
+                this.showAlert(err.message || 'Error creating article', 'error');
+            } finally {
+                btn.disabled = false;
+                document.getElementById('createButtonText').style.display = 'inline';
+                document.getElementById('createButtonSpinner').style.display = 'none';
+            }
+        }
+
+        generateNewsArticleId() {
+            return Math.random().toString(36).substring(2, 22).toUpperCase();
+        }
+
+        showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            document.getElementById('alertContainer').innerHTML = `
+                    <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+        }
+    }
+
+    new CreateNewsArticleManager();
+</script>
+

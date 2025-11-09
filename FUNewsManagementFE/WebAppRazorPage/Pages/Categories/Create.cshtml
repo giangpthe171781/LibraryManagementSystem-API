@@ -1,0 +1,218 @@
+@page
+@model FUNewsManagementSystem.Pages.Categories.CreateModel
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-4">
+    <h3 class="text-primary"><i class="bi bi-folder-plus"></i> Create Category</h3>
+
+    <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body">
+            <!-- Alert messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Loading spinner for parent categories -->
+            <div id="loadingSpinner" class="text-center py-3">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2">Loading parent categories...</div>
+            </div>
+
+            <form id="createCategoryForm" style="display: none;">
+                <div class="mb-2">
+                    <label for="categoryName" class="form-label">Category Name</label>
+                    <input type="text" id="categoryName" class="form-control" required />
+                </div>
+
+                <div class="mb-2">
+                    <label for="categoryDescription" class="form-label">Description</label>
+                    <textarea id="categoryDescription" class="form-control" rows="2" required></textarea>
+                </div>
+
+                <div class="mb-2">
+                    <label for="parentCategoryId" class="form-label">Parent Category</label>
+                    <select id="parentCategoryId" class="form-select">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="isActive" class="form-label">Status</label>
+                    <select id="isActive" class="form-select">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" id="backBtn" class="btn btn-outline-secondary">Back</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="createButtonText">Create</span>
+                        <span id="createButtonSpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== CREATE CATEGORY AJAX MANAGEMENT ==========
+    class CreateCategoryManager {
+        constructor() {
+            this.init();
+            this.loadParentCategories(); // Load parent categories on page load
+        }
+
+        init() {
+            // Setup form submission
+            document.getElementById('createCategoryForm').addEventListener('submit', this.handleSubmit.bind(this));
+            
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Categories';
+            });
+        }
+
+        // Load parent categories from backend API
+        async loadParentCategories() {
+            try {
+                const response = await authService.apiRequest('https://localhost:7126/api/Category/active', {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const categories = await response.json();
+                    this.populateParentCategories(categories);
+                    this.showForm();
+                } else {
+                    throw new Error('Failed to load parent categories');
+                }
+            } catch (error) {
+                console.error('Error loading parent categories:', error);
+                this.showAlert('Failed to load parent categories. Please try again.', 'error');
+                this.showForm(); // Show form anyway
+            }
+        }
+
+        // Populate parent categories dropdown
+        populateParentCategories(categories) {
+            const select = document.getElementById('parentCategoryId');
+            
+            // Clear existing options except the first one
+            select.innerHTML = '<option value="">-- Select --</option>';
+            
+            // Add parent categories
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category.categoryId;
+                option.textContent = category.categoryName;
+                select.appendChild(option);
+            });
+        }
+
+        // Show form and hide loading spinner
+        showForm() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('createCategoryForm').style.display = 'block';
+        }
+
+        // Handle form submission
+        async handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitButton = document.querySelector('button[type="submit"]');
+            const createButtonText = document.getElementById('createButtonText');
+            const createButtonSpinner = document.getElementById('createButtonSpinner');
+            
+            // Show loading state
+            submitButton.disabled = true;
+            createButtonText.style.display = 'none';
+            createButtonSpinner.style.display = 'inline-block';
+
+            try {
+                const categoryName = document.getElementById('categoryName').value.trim();
+                const categoryDescription = document.getElementById('categoryDescription').value.trim();
+                const parentCategoryId = document.getElementById('parentCategoryId').value;
+                const isActive = document.getElementById('isActive').value === 'true';
+
+                // Validate required fields
+                if (!categoryName) {
+                    throw new Error('Category name is required');
+                }
+                if (!categoryDescription) {
+                    throw new Error('Category description is required');
+                }
+
+                // Prepare category data
+                const categoryData = {
+                    categoryName: categoryName,
+                    categoryDesciption: categoryDescription, // Note: keeping the typo from backend
+                    parentCategoryId: parentCategoryId ? parseInt(parentCategoryId) : null,
+                    isActive: isActive
+                };
+
+                // Create category
+                const response = await authService.apiRequest('https://localhost:7126/api/Category', {
+                    method: 'POST',
+                    body: JSON.stringify(categoryData)
+                });
+
+                if (response && response.ok) {
+                    this.showAlert('Category created successfully!', 'success');
+                    
+                    // Clear form
+                    document.getElementById('createCategoryForm').reset();
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = '/Categories';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to create category');
+                }
+            } catch (error) {
+                console.error('Error creating category:', error);
+                this.showAlert(error.message || 'Error creating category', 'error');
+            } finally {
+                // Reset button state
+                submitButton.disabled = false;
+                createButtonText.style.display = 'inline';
+                createButtonSpinner.style.display = 'none';
+            }
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    const alert = alertContainer.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+    }
+
+    // Initialize the manager
+    const createCategoryManager = new CreateCategoryManager();
+</script>

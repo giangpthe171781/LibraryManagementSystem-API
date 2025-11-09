@@ -1,0 +1,186 @@
+@page
+@model FUNewsManagementSystem.Pages.Tags.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Tag";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white text-center">
+                    <h3 class="mb-0">🗑️ Delete Tag</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Alert messages -->
+                    <div id="alertContainer"></div>
+
+                    <!-- Loading spinner -->
+                    <div id="loadingSpinner" class="text-center py-3">
+                        <div class="spinner-border text-danger" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div class="mt-2">Loading tag...</div>
+                    </div>
+
+                    <!-- Tag details -->
+                    <div id="tagDetails" style="display: none;">
+                        <h5 class="text-danger fw-bold text-center">⚠️ Are you sure you want to delete this?</h5>
+                        <hr />
+
+                        <dl class="row">
+                            <dt class="col-sm-4 fw-bold">📛 Tag Name</dt>
+                            <dd class="col-sm-8" id="tagName"></dd>
+
+                            <dt class="col-sm-4 fw-bold">📝 Note</dt>
+                            <dd class="col-sm-8" id="tagNote"></dd>
+                        </dl>
+
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between">
+                                <button type="button" id="backBtn" class="btn btn-outline-secondary">⬅️ Back to List</button>
+                                <button type="button" id="deleteBtn" class="btn btn-danger">
+                                    <span id="deleteButtonText">🗑️ Delete</span>
+                                    <span id="deleteButtonSpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== DELETE TAG AJAX MANAGEMENT ==========
+    class DeleteTagManager {
+        constructor() {
+            this.tagId = this.getTagIdFromUrl();
+            this.init();
+            this.loadTagData(); // Load tag data on page load
+        }
+
+        init() {
+            // Setup delete button
+            document.getElementById('deleteBtn').addEventListener('click', this.handleDelete.bind(this));
+            
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Tags';
+            });
+        }
+
+        // Get tag ID from URL
+        getTagIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id') || window.location.pathname.split('/').pop();
+        }
+
+        // Load tag data
+        async loadTagData() {
+            try {
+                if (!this.tagId) {
+                    throw new Error('Tag ID not found');
+                }
+
+                // Load tag data
+                const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${this.tagId}`, {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const tag = await response.json();
+                    this.populateDetails(tag);
+                    this.showDetails();
+                } else {
+                    throw new Error('Failed to load tag data');
+                }
+            } catch (error) {
+                console.error('Error loading tag data:', error);
+                this.showAlert('Failed to load tag data. Please try again.', 'error');
+            }
+        }
+
+        // Populate tag details
+        populateDetails(tag) {
+            document.getElementById('tagName').textContent = tag.tagName || 'N/A';
+            document.getElementById('tagNote').textContent = tag.note || 'N/A';
+        }
+
+        // Show details and hide loading spinner
+        showDetails() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('tagDetails').style.display = 'block';
+        }
+
+        // Handle delete action
+        async handleDelete() {
+            const deleteButton = document.getElementById('deleteBtn');
+            const deleteButtonText = document.getElementById('deleteButtonText');
+            const deleteButtonSpinner = document.getElementById('deleteButtonSpinner');
+            
+            // Show loading state
+            deleteButton.disabled = true;
+            deleteButtonText.style.display = 'none';
+            deleteButtonSpinner.style.display = 'inline-block';
+
+            try {
+                // Delete tag
+                const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${this.tagId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response && response.ok) {
+                    this.showAlert('Tag deleted successfully! 🎉', 'success');
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = '/Tags';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to delete tag');
+                }
+            } catch (error) {
+                console.error('Error deleting tag:', error);
+                this.showAlert(error.message || 'Error deleting tag', 'error');
+            } finally {
+                // Reset button state
+                deleteButton.disabled = false;
+                deleteButtonText.style.display = 'inline';
+                deleteButtonSpinner.style.display = 'none';
+            }
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    const alert = alertContainer.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+    }
+
+    // Initialize the manager
+    const deleteTagManager = new DeleteTagManager();
+</script>

@@ -1,0 +1,302 @@
+@page
+@model FUNewsManagementSystem.Pages.NewsArticles.EditPartialModel
+@{
+    Layout = null;
+}
+
+<!-- Custom Styles -->
+<style>
+    .edit-form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .form-card {
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        padding: 30px;
+        border: 1px solid #e9ecef;
+    }
+    .form-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px 15px 0 0;
+        margin: -30px -30px 30px -30px;
+        text-align: center;
+    }
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+    .tags-section {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        border: 1px solid #e9ecef;
+    }
+    .form-check-inline {
+        margin-right: 20px;
+        margin-bottom: 10px;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+    .btn-secondary {
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="edit-form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <h3 class="mb-0">✏️ Edit News Article</h3>
+            <p class="mb-0 mt-2 opacity-75">Update the article details</p>
+        </div>
+
+        <!-- Alert messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Loading spinner for data loading -->
+        <div id="loadingSpinner" class="text-center py-4">
+            <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <div class="mt-3 h5 text-muted">Loading article data...</div>
+        </div>
+
+        <form id="editNewsArticleForm" style="display: none;">
+    <input type="hidden" id="newsArticleId" />
+
+    <!-- News Title -->
+    <div class="mb-3">
+        <label for="newsTitle" class="form-label">📝 News Title</label>
+        <input type="text" id="newsTitle" class="form-control" required />
+    </div>
+
+    <!-- Headline -->
+    <div class="mb-3">
+        <label for="headline" class="form-label">📰 Headline</label>
+        <input type="text" id="headline" class="form-control" required />
+    </div>
+
+    <!-- News Content -->
+    <div class="mb-3">
+        <label for="newsContent" class="form-label">📄 Content</label>
+        <textarea id="newsContent" class="form-control" required></textarea>
+    </div>
+
+    <!-- News Source -->
+    <div class="mb-3">
+        <label for="newsSource" class="form-label">🔗 Source</label>
+        <input type="text" id="newsSource" class="form-control" required />
+    </div>
+
+    <!-- Category -->
+    <div class="mb-3">
+        <label for="categoryId" class="form-label">📂 Category</label>
+        <select id="categoryId" class="form-select" required>
+            <option value="">-- Select Category --</option>
+        </select>
+    </div>
+
+    <!-- News Status -->
+    <div class="mb-3">
+        <label for="newsStatus" class="form-label">📌 News Status</label>
+        <select id="newsStatus" class="form-select" required>
+            <option value="true">✅ Active</option>
+            <option value="false">⛔ Inactive</option>
+        </select>
+    </div>
+
+            <!-- Tags -->
+            <div class="mb-4">
+                <label class="form-label">🏷️ Tags</label>
+                <div class="tags-section">
+                    <div id="tagsContainer">
+                        <!-- Tags will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex justify-content-end gap-3 mt-4">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-2"></i>Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <span id="updateButtonText">
+                        <i class="bi bi-check-lg me-2"></i>Update Article
+                    </span>
+                    <span id="updateButtonSpinner" class="spinner-border spinner-border-sm me-2" style="display: none;"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="~/js/auth.js"></script>
+
+<script>
+    class EditNewsArticleManager {
+        constructor() {
+            this.articleId = new URLSearchParams(window.location.search).get("id");
+            this.init();
+            this.loadFormData();
+        }
+
+        init() {
+            document.getElementById('editNewsArticleForm')
+                .addEventListener('submit', this.handleSubmit.bind(this));
+        }
+
+        async loadFormData() {
+            try {
+                const [categories, tags, article] = await Promise.all([
+                    ApiHelper.get('/Category/active'),
+                    ApiHelper.get('/Tag'),
+                    ApiHelper.get(`/NewsArticle/${this.articleId}`)
+                ]);
+
+                this.populateCategories(categories, article.categoryId);
+                this.populateTags(tags, article.tagIds || []);
+
+                document.getElementById('newsTitle').value = article.newsTitle || '';
+                document.getElementById('headline').value = article.headline || '';
+                document.getElementById('newsContent').value = article.newsContent || '';
+                document.getElementById('newsSource').value = article.newsSource || '';
+                document.getElementById('newsStatus').value = article.newsStatus ? 'true' : 'false';
+
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('editNewsArticleForm').style.display = 'block';
+
+            } catch (err) {
+                this.showAlert('Lỗi khi tải dữ liệu bài viết.', 'error');
+                console.error(err);
+            }
+        }
+
+        populateCategories(categories, selectedId) {
+            const select = document.getElementById('categoryId');
+            select.innerHTML = '<option value="">-- Select Category --</option>';
+            categories.forEach(c => {
+                const id = c.categoryId || c.id || c.CategoryId;
+                const name = c.categoryName || c.name || c.CategoryName;
+
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.textContent = name;
+                if (String(id) === String(selectedId)) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        populateTags(tags, selectedIds) {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            tags.forEach(t => {
+                const id = t.tagId || t.id || t.TagId;
+                const name = t.tagName || t.name || t.TagName;
+
+                const div = document.createElement('div');
+                div.className = 'form-check form-check-inline';
+                div.innerHTML = `
+                        <input class="form-check-input" type="checkbox" name="TagIds" value="${id}" id="tag_${id}" ${selectedIds.includes(id) ? 'checked' : ''}>
+                        <label class="form-check-label" for="tag_${id}">${name}</label>
+                    `;
+                container.appendChild(div);
+            });
+        }
+
+        async handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            document.getElementById('editButtonText').style.display = 'none';
+            document.getElementById('editButtonSpinner').style.display = 'inline-block';
+
+            try {
+                const userInfo = authService.getUserInfo();
+                if (!userInfo?.id) throw new Error('Missing user info');
+
+                const model = {
+                    NewsArticle: {
+                        newsArticleId: this.articleId,
+                        newsTitle: document.getElementById('newsTitle').value.trim(),
+                        headline: document.getElementById('headline').value.trim(),
+                        newsContent: document.getElementById('newsContent').value.trim(),
+                        newsSource: document.getElementById('newsSource').value.trim(),
+                        categoryId: parseInt(document.getElementById('categoryId').value),
+                        newsStatus: document.getElementById('newsStatus').value === 'true',
+                        updatedById: parseInt(userInfo.accountId),
+                        modifiedDate: new Date().toISOString()
+                    },
+                    TagIds: Array.from(document.querySelectorAll('input[name="TagIds"]:checked')).map(cb => parseInt(cb.value))
+                };
+
+                const result = await authService.apiRequest(`https://localhost:7126/api/NewsArticle/${this.articleId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(model)
+                });
+
+                if (result) {
+                    this.showAlert('✔️ Bài viết đã cập nhật thành công. Đang quay lại danh sách...', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/NewsArticles/Index';
+                    }, 1500);
+                } else {
+                    throw new Error('Cập nhật thất bại');
+                }
+
+            } catch (err) {
+                this.showAlert(err.message || 'Lỗi khi cập nhật bài viết', 'error');
+            } finally {
+                btn.disabled = false;
+                document.getElementById('editButtonText').style.display = 'inline';
+                document.getElementById('editButtonSpinner').style.display = 'none';
+            }
+        }
+
+        showAlert(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            document.getElementById('alertContainer').innerHTML = `
+                    <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>`;
+        }
+    }
+
+    new EditNewsArticleManager();
+</script>

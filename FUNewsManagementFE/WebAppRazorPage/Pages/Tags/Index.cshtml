@@ -1,0 +1,250 @@
+@page
+@model FUNewsManagementSystem.Pages.Tags.IndexModel
+
+
+
+@{
+    ViewData["Title"] = "Tag Management";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="fw-bold text-primary">@ViewData["Title"]</h1>
+
+        </div>
+
+        <!-- Nút tạo mới -->
+        <div class="mb-3">
+            <a asp-page="/Tags/Create" class="btn btn-success shadow-sm">➕ Create New Tag</a>
+        </div>
+
+        <!-- Bảng danh sách Tag -->
+        <div class="table-responsive shadow-sm rounded bg-white p-3">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#️⃣ No.</th>
+                        <th>🏷️ Tag Name</th>
+                        <th>📝 Note</th>
+                        <th class="text-center">⚡ Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tagsTableBody">
+                    <!-- Loading spinner -->
+                    <tr>
+                        <td colspan="4" class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <div class="mt-2">Loading tags...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Required scripts for authentication -->
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/ajax-utils.js"></script>
+
+    <script>
+        // ========== TAGS AJAX MANAGEMENT ==========
+        class TagsManager {
+            constructor() {
+                this.loadTags(); // Load data on page load
+            }
+
+            // Load tags from backend API
+            async loadTags() {
+                try {
+                    const response = await authService.apiRequest('https://localhost:7126/api/Tag', {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const tags = await response.json();
+                        this.renderTags(tags);
+                    } else {
+                        throw new Error('Failed to load tags');
+                    }
+                } catch (error) {
+                    console.error('Error loading tags:', error);
+                    document.getElementById('tagsTableBody').innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-danger">
+                                <i class="bi bi-exclamation-triangle"></i>
+                                Failed to load tags. Please try again.
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+
+            // Render tags in table
+            renderTags(tags) {
+                const tbody = document.getElementById('tagsTableBody');
+                
+                if (!tags || tags.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">
+                                <i class="bi bi-inbox"></i>
+                                No tags found.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = tags.map((tag, index) => {
+                    return `
+                        <tr data-id="${tag.tagId}">
+                            <td>${index + 1}</td>
+                            <td>${tag.tagName || ''}</td>
+                            <td>${tag.note || ''}</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary me-1 view-tag-btn"
+                                       data-id="${tag.tagId}">
+                                    👁️ Details
+                                </button>
+                                <button class="btn btn-sm btn-warning me-1 edit-tag-btn"
+                                       data-id="${tag.tagId}">
+                                    ✏️ Edit
+                                </button>
+                                <button class="btn btn-sm btn-danger delete-tag-btn"
+                                       data-id="${tag.tagId}" data-name="${tag.tagName}">
+                                    🗑️ Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                // Setup event listeners for buttons
+                this.setupEventListeners();
+            }
+
+            // Setup event listeners for CRUD operations
+            setupEventListeners() {
+                // View tag details
+                document.querySelectorAll('.view-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tagId = e.target.getAttribute('data-id');
+                        this.viewTagDetails(tagId);
+                    });
+                });
+
+                // Edit tag
+                document.querySelectorAll('.edit-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tagId = e.target.getAttribute('data-id');
+                        this.editTag(tagId);
+                    });
+                });
+
+                // Delete tag
+                document.querySelectorAll('.delete-tag-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tagId = e.target.getAttribute('data-id');
+                        const tagName = e.target.getAttribute('data-name');
+                        this.deleteTag(tagId, tagName);
+                    });
+                });
+            }
+
+            async viewTagDetails(tagId) {
+                try {
+                    const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${tagId}`, {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const tag = await response.json();
+                        alert(`Tag Details:\n\nID: ${tag.tagId}\nName: ${tag.tagName}\nNote: ${tag.note || 'No note'}`);
+                    } else {
+                        throw new Error('Failed to load tag details');
+                    }
+                } catch (error) {
+                    ajaxUtils.showToast('Error loading tag details', 'error');
+                }
+            }
+
+            async editTag(tagId) {
+                try {
+                    const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${tagId}`, {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const tag = await response.json();
+                        
+                        const newName = prompt('Edit Tag Name:', tag.tagName);
+                        const newNote = prompt('Edit Note:', tag.note || '');
+                        
+                        if (newName !== null) {
+                            await this.updateTag({
+                                tagId: tag.tagId,
+                                tagName: newName,
+                                note: newNote
+                            });
+                        }
+                    }
+                } catch (error) {
+                    ajaxUtils.showToast('Error loading tag for editing', 'error');
+                }
+            }
+
+            async updateTag(tagData) {
+                try {
+                    const response = await authService.apiRequest('https://localhost:7126/api/Tag', {
+                        method: 'PUT',
+                        body: JSON.stringify(tagData)
+                    });
+
+                    if (response && response.ok) {
+                        ajaxUtils.showToast('Tag updated successfully!', 'success');
+                        this.loadTags(); // Reload tags
+                    } else {
+                        throw new Error('Failed to update tag');
+                    }
+                } catch (error) {
+                    ajaxUtils.showToast('Error updating tag', 'error');
+                }
+            }
+
+            async deleteTag(tagId, tagName) {
+                if (confirm(`Are you sure you want to delete tag: ${tagName}?`)) {
+                    try {
+                        const response = await authService.apiRequest(`https://localhost:7126/api/Tag/${tagId}`, {
+                            method: 'DELETE'
+                        });
+
+                        if (response && response.ok) {
+                            ajaxUtils.showToast('Tag deleted successfully!', 'success');
+                            this.loadTags(); // Reload tags
+                        } else {
+                            throw new Error('Failed to delete tag');
+                        }
+                    } catch (error) {
+                        ajaxUtils.showToast('Error deleting tag', 'error');
+                    }
+                }
+            }
+        }
+
+        // Initialize the manager
+        const tagsManager = new TagsManager();
+    </script>
+</body>
+</html>

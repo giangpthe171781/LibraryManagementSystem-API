@@ -1,0 +1,194 @@
+@page
+@model FUNewsManagementSystem.Pages.NewsArticles.DetailsModel
+
+@{
+    ViewData["Title"] = "News Article Details";
+}
+
+<!-- Alert messages -->
+<div id="alertContainer"></div>
+
+<div class="container mt-4">
+    <h1 class="text-center">News Article Details</h1>
+
+    <!-- Loading spinner for data loading -->
+    <div id="loadingSpinner" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-2">Loading news article data...</div>
+    </div>
+
+    <div class="card" id="newsArticleCard" style="display: none;">
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <tbody>
+                    <tr>
+                        <th class="col-sm-2">NewsArticleId</th>
+                        <td id="newsArticleId"></td>
+                    </tr>
+                    <tr>
+                        <th>NewsTitle</th>
+                        <td id="newsTitle"></td>
+                    </tr>
+                    <tr>
+                        <th>Headline</th>
+                        <td id="headline"></td>
+                    </tr>
+                    <tr>
+                        <th>CreatedDate</th>
+                        <td id="createdDate"></td>
+                    </tr>
+                    <tr>
+                        <th>NewsContent</th>
+                        <td id="newsContent"></td>
+                    </tr>
+                    <tr>
+                        <th>NewsSource</th>
+                        <td id="newsSource"></td>
+                    </tr>
+                    <tr>
+                        <th>NewsStatus</th>
+                        <td id="newsStatus"></td>
+                    </tr>
+                    <tr>
+                        <th>UpdatedById</th>
+                        <td id="updatedById"></td>
+                    </tr>
+                    <tr>
+                        <th>ModifiedDate</th>
+                        <td id="modifiedDate"></td>
+                    </tr>
+                    <tr>
+                        <th>CategoryName</th>
+                        <td id="categoryName"></td>
+                    </tr>
+                    <tr>
+                        <th>CreatedBy</th>
+                        <td id="createdBy"></td>
+                    </tr>
+                    <tr>
+                        <th>Tags</th>
+                        <td id="tags"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4 text-center" id="actionButtons" style="display: none;">
+        <a class="btn btn-secondary" href="/NewsArticles">Back to List</a>
+    </div>
+</div>
+
+
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== NEWS ARTICLE DETAILS AJAX MANAGEMENT ==========
+    class NewsArticleDetailsManager {
+        constructor() {
+            this.newsArticleId = this.getNewsArticleIdFromUrl();
+            this.loadNewsArticleData(); // Load news article data on page load
+        }
+
+        // Get news article ID from URL - SAME LOGIC AS BEFORE
+        getNewsArticleIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // Load news article data - SAME API ENDPOINTS AS BEFORE
+        async loadNewsArticleData() {
+            try {
+                if (!this.newsArticleId) {
+                    throw new Error('News article ID not found');
+                }
+
+                // Load news article data - SAME API CALL AS BEFORE
+                const response = await authService.apiRequest(`https://localhost:7126/api/NewsArticle/${this.newsArticleId}`, {
+                    method: 'GET'
+                });
+
+                if (response && response.ok) {
+                    const newsArticle = await response.json();
+                    this.displayNewsArticle(newsArticle);
+                    this.showContent();
+                } else {
+                    throw new Error('Failed to load news article data');
+                }
+            } catch (error) {
+                console.error('Error loading news article data:', error);
+                this.showAlert('Failed to load news article data. Please try again.', 'error');
+            }
+        }
+
+        // Display news article data - SAME DATA FORMAT AS BEFORE
+        displayNewsArticle(newsArticle) {
+            document.getElementById('newsArticleId').textContent = newsArticle.newsArticleId || 'N/A';
+            document.getElementById('newsTitle').textContent = newsArticle.newsTitle || 'N/A';
+            document.getElementById('headline').textContent = newsArticle.headline || 'N/A';
+            document.getElementById('createdDate').textContent = newsArticle.createdDate ? 
+                new Date(newsArticle.createdDate).toLocaleString() : 'N/A';
+            document.getElementById('newsContent').textContent = newsArticle.newsContent || 'N/A';
+            document.getElementById('newsSource').textContent = newsArticle.newsSource || 'N/A';
+            
+            // Status - SAME LOGIC AS BEFORE
+            document.getElementById('newsStatus').textContent = newsArticle.newsStatus ? 'Active' : 'Inactive';
+            
+            document.getElementById('updatedById').textContent = newsArticle.updatedById || 'N/A';
+            document.getElementById('modifiedDate').textContent = newsArticle.modifiedDate ? 
+                new Date(newsArticle.modifiedDate).toLocaleString() : 'N/A';
+            
+            // Category - SAME DATA FORMAT AS BEFORE
+            document.getElementById('categoryName').textContent = newsArticle.category?.categoryName || 'N/A';
+            
+            // Created by - SAME DATA FORMAT AS BEFORE
+            document.getElementById('createdBy').textContent = newsArticle.createdBy?.accountName || 'N/A';
+            
+            // Tags - SAME UI AS BEFORE
+            const tagsElement = document.getElementById('tags');
+            if (newsArticle.tags && newsArticle.tags.length > 0) {
+                const tagsList = document.createElement('ul');
+                tagsList.className = 'list-inline';
+                
+                newsArticle.tags.forEach(tag => {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'list-inline-item badge bg-secondary';
+                    listItem.textContent = tag.tagName;
+                    tagsList.appendChild(listItem);
+                });
+                
+                tagsElement.innerHTML = '';
+                tagsElement.appendChild(tagsList);
+            } else {
+                tagsElement.innerHTML = '<p class="text-muted">No tags available.</p>';
+            }
+        }
+
+        // Show content and hide loading spinner
+        showContent() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('newsArticleCard').style.display = 'block';
+            document.getElementById('actionButtons').style.display = 'block';
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+    }
+
+    // Initialize the manager
+    const newsArticleDetailsManager = new NewsArticleDetailsManager();
+</script>

@@ -1,0 +1,46 @@
+@model IEnumerable<BusinessObject.Entities.Category>
+
+@{
+    var index = 1;
+}
+@foreach (var category in Model)
+{
+    <tr data-id="@category.CategoryId">
+        <td>@index</td>
+        <td>@category.CategoryName</td>
+        <td>
+            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;">
+                @category.CategoryDesciption
+            </div>
+        </td>
+        <td>
+            <span class="badge bg-@(category.IsActive.GetValueOrDefault() ? "success" : "danger")">
+                @(category.IsActive.GetValueOrDefault() ? "Active" : "Inactive")
+            </span>
+        </td>
+        <td class="text-center">
+            <div class="d-flex justify-content-center gap-2">
+                <a href="javascript:void(0);" class="btn btn-sm btn-outline-primary details-category-btn"
+                   data-id="@category.CategoryId">👁️ Details</a>
+                <a href="javascript:void(0);" class="btn btn-sm btn-warning edit-category-btn"
+                   data-id="@category.CategoryId">✏️ Edit</a>
+                <a href="javascript:void(0);" class="btn btn-sm btn-danger delete-category-btn"
+                   data-id="@category.CategoryId" data-name="@category.CategoryName">🗑️ Delete</a>
+            </div>
+        </td>
+    </tr>
+    index++;
+}
+
+@if (!Model.Any())
+{
+    <tr>
+        <td colspan="5" class="text-center text-muted py-4">
+            <div class="d-flex flex-column align-items-center">
+                <i class="fas fa-folder-open fa-3x mb-3 text-secondary"></i>
+                <h5>Không có danh mục nào</h5>
+                <p class="mb-0">Hãy tạo danh mục đầu tiên</p>
+            </div>
+        </td>
+    </tr>
+}

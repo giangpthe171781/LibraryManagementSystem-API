@@ -1,0 +1,256 @@
+@page
+@model FUNewsManagementSystem.Pages.Categories.EditModel
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="container d-flex justify-content-center mt-4">
+    <div class="card shadow-sm border-0" style="width: 50%;">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Edit Category</h5>
+        </div>
+        <div class="card-body">
+            <!-- Alert messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Loading spinner -->
+            <div id="loadingSpinner" class="text-center py-3">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <div class="mt-2">Loading category...</div>
+            </div>
+
+            <form id="editCategoryForm" style="display: none;">
+                <input type="hidden" id="categoryId" />
+
+                <div class="mb-3">
+                    <label for="categoryName" class="form-label">Category Name</label>
+                    <input type="text" id="categoryName" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="categoryDescription" class="form-label">Description</label>
+                    <textarea id="categoryDescription" class="form-control" rows="2" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="parentCategoryId" class="form-label">Parent Category</label>
+                    <select id="parentCategoryId" class="form-select">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="isActive" class="form-label">Status</label>
+                    <select id="isActive" class="form-select">
+                        <option value="true">Active</option>
+                        <option value="false">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" id="backBtn" class="btn btn-outline-secondary">Back</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="saveButtonText">Save</span>
+                        <span id="saveButtonSpinner" class="spinner-border spinner-border-sm" style="display: none;"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/auth.js"></script>
+<script src="~/js/ajax-utils.js"></script>
+
+<script>
+    // ========== EDIT CATEGORY AJAX MANAGEMENT ==========
+    class EditCategoryManager {
+        constructor() {
+            this.categoryId = this.getCategoryIdFromUrl();
+            this.init();
+            this.loadCategoryData(); // Load category data on page load
+        }
+
+        init() {
+            // Setup form submission
+            document.getElementById('editCategoryForm').addEventListener('submit', this.handleSubmit.bind(this));
+            
+            // Setup back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                window.location.href = '/Categories';
+            });
+        }
+
+        // Get category ID from URL
+        getCategoryIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id') || window.location.pathname.split('/').pop();
+        }
+
+        // Load category data and parent categories
+        async loadCategoryData() {
+            try {
+                if (!this.categoryId) {
+                    throw new Error('Category ID not found');
+                }
+
+                // Load category data and parent categories in parallel
+                const [categoryResponse, parentCategoriesResponse] = await Promise.all([
+                    authService.apiRequest(`https://localhost:7126/api/Category/${this.categoryId}`, {
+                        method: 'GET'
+                    }),
+                    authService.apiRequest('https://localhost:7126/api/Category/active', {
+                        method: 'GET'
+                    })
+                ]);
+
+                if (categoryResponse && categoryResponse.ok && parentCategoriesResponse && parentCategoriesResponse.ok) {
+                    const category = await categoryResponse.json();
+                    const parentCategories = await parentCategoriesResponse.json();
+                    
+                    this.populateForm(category);
+                    this.populateParentCategories(parentCategories, category.categoryId);
+                    this.showForm();
+                } else {
+                    throw new Error('Failed to load category data');
+                }
+            } catch (error) {
+                console.error('Error loading category data:', error);
+                this.showAlert('Failed to load category data. Please try again.', 'error');
+            }
+        }
+
+        // Populate form with category data
+        populateForm(category) {
+            document.getElementById('categoryId').value = category.categoryId;
+            document.getElementById('categoryName').value = category.categoryName || '';
+            document.getElementById('categoryDescription').value = category.categoryDesciption || ''; // Note: keeping typo from backend
+            document.getElementById('parentCategoryId').value = category.parentCategoryId || '';
+            document.getElementById('isActive').value = category.isActive ? 'true' : 'false';
+        }
+
+        // Populate parent categories dropdown
+        populateParentCategories(categories, currentCategoryId) {
+            const select = document.getElementById('parentCategoryId');
+            
+            // Clear existing options except the first one
+            select.innerHTML = '<option value="">-- Select --</option>';
+            
+            // Add parent categories (exclude current category to prevent circular reference)
+            categories.forEach(category => {
+                if (category.categoryId !== parseInt(currentCategoryId)) {
+                    const option = document.createElement('option');
+                    option.value = category.categoryId;
+                    option.textContent = category.categoryName;
+                    select.appendChild(option);
+                }
+            });
+            
+            // Set selected value after populating options
+            const currentParentId = document.getElementById('categoryId').dataset.parentId;
+            if (currentParentId) {
+                select.value = currentParentId;
+            }
+        }
+
+        // Show form and hide loading spinner
+        showForm() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('editCategoryForm').style.display = 'block';
+        }
+
+        // Handle form submission
+        async handleSubmit(e) {
+            e.preventDefault();
+            
+            const submitButton = document.querySelector('button[type="submit"]');
+            const saveButtonText = document.getElementById('saveButtonText');
+            const saveButtonSpinner = document.getElementById('saveButtonSpinner');
+            
+            // Show loading state
+            submitButton.disabled = true;
+            saveButtonText.style.display = 'none';
+            saveButtonSpinner.style.display = 'inline-block';
+
+            try {
+                const categoryId = document.getElementById('categoryId').value;
+                const categoryName = document.getElementById('categoryName').value.trim();
+                const categoryDescription = document.getElementById('categoryDescription').value.trim();
+                const parentCategoryId = document.getElementById('parentCategoryId').value;
+                const isActive = document.getElementById('isActive').value === 'true';
+
+                // Validate required fields
+                if (!categoryName) {
+                    throw new Error('Category name is required');
+                }
+                if (!categoryDescription) {
+                    throw new Error('Category description is required');
+                }
+
+                // Prepare category data
+                const categoryData = {
+                    categoryId: parseInt(categoryId),
+                    categoryName: categoryName,
+                    categoryDesciption: categoryDescription, // Note: keeping the typo from backend
+                    parentCategoryId: parentCategoryId ? parseInt(parentCategoryId) : null,
+                    isActive: isActive
+                };
+
+                // Update category
+                const response = await authService.apiRequest('https://localhost:7126/api/Category', {
+                    method: 'PUT',
+                    body: JSON.stringify(categoryData)
+                });
+
+                if (response && response.ok) {
+                    this.showAlert('Category updated successfully!', 'success');
+                    
+                    // Redirect after a delay
+                    setTimeout(() => {
+                        window.location.href = '/Categories';
+                    }, 2000);
+                } else {
+                    throw new Error('Failed to update category');
+                }
+            } catch (error) {
+                console.error('Error updating category:', error);
+                this.showAlert(error.message || 'Error updating category', 'error');
+            } finally {
+                // Reset button state
+                submitButton.disabled = false;
+                saveButtonText.style.display = 'inline';
+                saveButtonSpinner.style.display = 'none';
+            }
+        }
+
+        // Show alert message
+        showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? '🎉' : '⚡';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    ${icon} ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    const alert = alertContainer.querySelector('.alert');
+                    if (alert) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+    }
+
+    // Initialize the manager
+    const editCategoryManager = new EditCategoryManager();
+</script>

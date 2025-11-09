@@ -1,0 +1,159 @@
+@page
+@model WebAppRazorPage.Pages.NewsArticles.HistoryModel
+@{
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Alert messages -->
+    <div id="alertContainer"></div>
+
+    <!-- Loading spinner for data loading -->
+    <div id="loadingSpinner" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-2">Loading news articles history...</div>
+    </div>
+ 
+    <div class="row g-4" id="newsArticlesContainer" style="display: none;">
+        <!-- News articles will be loaded dynamically -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Required scripts for authentication -->
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/ajax-utils.js"></script>
+
+    <script>
+        // ========== NEWS ARTICLES HISTORY AJAX MANAGEMENT ==========
+        class NewsArticlesHistoryManager {
+            constructor() {
+                this.loadNewsArticlesHistory(); // Load news articles history on page load
+            }
+
+            // Load news articles history - SAME API ENDPOINT AS BEFORE
+            async loadNewsArticlesHistory() {
+                try {
+                    // Load news articles history - SAME API CALL AS BEFORE
+                    const response = await authService.apiRequest('https://localhost:7126/api/NewsArticle/lecturer', {
+                        method: 'GET'
+                    });
+
+                    if (response && response.ok) {
+                        const newsArticles = await response.json();
+                        this.displayNewsArticles(newsArticles);
+                        this.showContent();
+                    } else {
+                        throw new Error('Failed to load news articles history');
+                    }
+                } catch (error) {
+                    console.error('Error loading news articles history:', error);
+                    this.showAlert('Failed to load news articles history. Please try again.', 'error');
+                }
+            }
+
+            // Display news articles - SAME UI AS BEFORE
+            displayNewsArticles(newsArticles) {
+                const container = document.getElementById('newsArticlesContainer');
+                container.innerHTML = '';
+
+                if (!newsArticles || newsArticles.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No news articles found.</p></div>';
+                    return;
+                }
+
+                newsArticles.forEach(item => {
+                    const colDiv = document.createElement('div');
+                    colDiv.className = 'col-md-6 col-lg-4';
+
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = 'card shadow-sm h-100';
+
+                    const cardBodyDiv = document.createElement('div');
+                    cardBodyDiv.className = 'card-body d-flex flex-column';
+
+                    // Title with link - SAME STRUCTURE AS BEFORE
+                    const titleH5 = document.createElement('h5');
+                    titleH5.className = 'card-title fw-bold';
+                    
+                    const titleLink = document.createElement('a');
+                    titleLink.href = `/NewsArticles/LecturerNewDetails?id=${item.newsArticleId}`;
+                    titleLink.className = 'text-decoration-none text-dark';
+                    titleLink.textContent = item.newsTitle || 'No Title';
+                    
+                    titleH5.appendChild(titleLink);
+
+                    // Headline - SAME STRUCTURE AS BEFORE
+                    const headlineH6 = document.createElement('h6');
+                    headlineH6.className = 'card-subtitle mb-2 text-muted';
+                    headlineH6.textContent = item.headline || 'No Headline';
+
+                    // Content preview - SAME LOGIC AS BEFORE
+                    const contentP = document.createElement('p');
+                    contentP.className = 'card-text flex-grow-1';
+                    if (item.newsContent) {
+                        const preview = item.newsContent.length > 150 ? 
+                            item.newsContent.substring(0, 150) + '...' : 
+                            item.newsContent;
+                        contentP.textContent = preview;
+                    } else {
+                        contentP.textContent = 'No content available...';
+                    }
+
+                    cardBodyDiv.appendChild(titleH5);
+                    cardBodyDiv.appendChild(headlineH6);
+                    cardBodyDiv.appendChild(contentP);
+
+                    // Card footer - SAME STRUCTURE AS BEFORE
+                    const cardFooterDiv = document.createElement('div');
+                    cardFooterDiv.className = 'card-footer text-muted text-end';
+                    
+                    const updateDate = item.modifiedDate ? 
+                        new Date(item.modifiedDate).toLocaleDateString('en-GB') : 
+                        'No date';
+                    cardFooterDiv.textContent = `Update: ${updateDate}`;
+
+                    cardDiv.appendChild(cardBodyDiv);
+                    cardDiv.appendChild(cardFooterDiv);
+                    colDiv.appendChild(cardDiv);
+                    container.appendChild(colDiv);
+                });
+            }
+
+            // Show content and hide loading spinner
+            showContent() {
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('newsArticlesContainer').style.display = 'flex';
+            }
+
+            // Show alert message
+            showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+                const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+                const icon = type === 'success' ? '🎉' : '⚡';
+                
+                alertContainer.innerHTML = `
+                    <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                        ${icon} ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize the manager
+        const newsArticlesHistoryManager = new NewsArticlesHistoryManager();
+    </script>
+</body>
+

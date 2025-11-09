@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FU News Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="/">FUNews Management</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto" id="main-nav">
+                        <!-- Navigation items will be populated by JavaScript based on user role -->
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        <li class="nav-item d-flex align-items-center me-3" id="user-info" style="display: none;">
+                            <span class="nav-link text-dark">
+                                Hello, <span id="user-name"></span> (<span id="user-role"></span>)
+                            </span>
+                        </li>
+                        <li class="nav-item" id="logout-btn" style="display: none;">
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="authService.logout()">Logout</button>
+                        </li>
+                        <li class="nav-item" id="login-btn">
+                            <a class="btn btn-primary btn-sm" href="/SystemAccounts/Login">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/auth.js"></script>
+    <script src="~/js/ajax-utils.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <!-- JWT Authentication Handler -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeNavigation();
+        });
+
+        function initializeNavigation() {
+            const userInfo = authService.getUserInfo();
+            const isAuthenticated = authService.isTokenValid();
+            
+            if (isAuthenticated && userInfo) {
+                showAuthenticatedUI(userInfo);
+                populateNavigation(userInfo.role);
+            } else {
+                showUnauthenticatedUI();
+            }
+        }
+
+        function showAuthenticatedUI(userInfo) {
+            // Show user info
+            document.getElementById('user-name').textContent = userInfo.name || userInfo.email;
+            document.getElementById('user-role').textContent = userInfo.role;
+            document.getElementById('user-info').style.display = 'block';
+            document.getElementById('logout-btn').style.display = 'block';
+            document.getElementById('login-btn').style.display = 'none';
+        }
+
+        function showUnauthenticatedUI() {
+            document.getElementById('user-info').style.display = 'none';
+            document.getElementById('logout-btn').style.display = 'none';
+            document.getElementById('login-btn').style.display = 'block';
+        }
+
+        // Function để refresh UI sau khi đăng nhập thành công
+        function refreshUIAfterLogin() {
+            console.log('Refreshing UI after successful login');
+            initializeNavigation();
+        }
+
+        // Make function available globally
+        window.refreshUIAfterLogin = refreshUIAfterLogin;
+
+        function populateNavigation(role) {
+            const mainNav = document.getElementById('main-nav');
+            let navItems = '';
+
+            switch(role) {
+                case 'Admin':
+                    navItems = `
+                        <li class="nav-item"><a class="nav-link" href="/SystemAccounts/Index">Manage Accounts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Reports/Index">Reports</a></li>
+                    `;
+                    break;
+                case 'Staff':
+                    navItems = `
+                        <li class="nav-item"><a class="nav-link" href="/NewsArticles/Index">Manage News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Categories/Index">Manage Category</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Tags/Index">Manage Tag</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/SystemAccounts/EditProfile">Manage Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/NewsArticles/History">View History</a></li>
+                    `;
+                    break;
+                case 'Lecturer':
+                    navItems = `
+                        <li class="nav-item"><a class="nav-link" href="/NewsArticles/LecturerNews">My News</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/SystemAccounts/EditProfile">Manage Profile</a></li>
+                    `;
+                    break;
+            }
+
+            mainNav.innerHTML = navItems;
+        }
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

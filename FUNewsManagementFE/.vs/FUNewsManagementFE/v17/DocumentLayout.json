@@ -1,0 +1,783 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\editpartial.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\editpartial.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\createpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\createpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\createpartial.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\createpartial.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\wwwroot\\js\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\wwwroot\\js\\auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\wwwroot\\js\\ajax-utils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\wwwroot\\js\\ajax-utils.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\_newstablerows.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\_newstablerows.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\tags\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\tags\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\middleware\\jwtauthorizationmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\middleware\\jwtauthorizationmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\servicecollectionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\servicecollectionextension.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\libman.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\libman.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\lecturernewdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\lecturernewdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\tags\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\tags\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\lecturernews.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\lecturernews.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\createpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\createpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\newsarticles\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\newsarticles\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\editprofile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\editpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\reports\\newdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\reports\\newdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\reports\\newdetails.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\reports\\newdetails.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\model\\systemaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\model\\systemaccount.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\model\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\model\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\model\\ientity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\model\\ientity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\reports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\systemaccounts\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\systemaccounts\\logout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\categories\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\pages\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\model\\tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\model\\tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\model\\newsarticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\model\\newsarticle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\wwwroot\\microsoft-signalr\\signalr.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\wwwroot\\microsoft-signalr\\signalr.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|c:\\users\\acer\\desktop\\asm02\\funewsmanagementfe\\webapprazorpage\\wwwroot\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2AA537E-BE95-42E1-8356-48BBCCF3677D}|WebAppRazorPage\\WebAppRazorPage.csproj|solutionrelative:webapprazorpage\\wwwroot\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EditPartial.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T16:45:03.748Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ajax-utils.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\js\\ajax-utils.js",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\wwwroot\\js\\ajax-utils.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\js\\ajax-utils.js",
+              "RelativeToolTip": "WebAppRazorPage\\wwwroot\\js\\ajax-utils.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-07-27T16:05:43.309Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EditPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\EditPartial.cshtml",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAkwC0BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T16:02:30.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_NewsTableRows.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\_NewsTableRows.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\_NewsTableRows.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\_NewsTableRows.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\_NewsTableRows.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T08:24:32.243Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Tags\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Tags\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Tags\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Tags\\Index.cshtml",
+              "ViewState": "AgIAANcAAAAAAAAAAAAqwPoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T14:52:34.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CreatePartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAALkAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T08:24:36.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAUwIkAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:36:51.013Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CreatePartial.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\CreatePartial.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T16:32:00.755Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "auth.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\js\\auth.js",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\wwwroot\\js\\auth.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\js\\auth.js",
+              "RelativeToolTip": "WebAppRazorPage\\wwwroot\\js\\auth.js",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAUwFUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-07-27T15:59:49.554Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "libman.json",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\libman.json",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\libman.json",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\libman.json",
+              "RelativeToolTip": "WebAppRazorPage\\libman.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T02:06:23.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowCMAAABkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:30:45.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "JwtAuthorizationMiddleware.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Middleware\\JwtAuthorizationMiddleware.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Middleware\\JwtAuthorizationMiddleware.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Middleware\\JwtAuthorizationMiddleware.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Middleware\\JwtAuthorizationMiddleware.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T12:19:17.315Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ServiceCollectionExtension.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\ServiceCollectionExtension.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\ServiceCollectionExtension.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\ServiceCollectionExtension.cs",
+              "RelativeToolTip": "WebAppRazorPage\\ServiceCollectionExtension.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T02:06:28.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Program.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Program.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Program.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T02:06:27.268Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\appsettings.json",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\appsettings.json",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\appsettings.json",
+              "RelativeToolTip": "WebAppRazorPage\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T02:06:25.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "LecturerNewDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\LecturerNewDetails.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\LecturerNewDetails.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\LecturerNewDetails.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\LecturerNewDetails.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:47:13.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Tags\\Edit.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Tags\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Tags\\Edit.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Tags\\Edit.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACkAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T14:51:55.499Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Delete.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-27T08:24:37.437Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LecturerNews.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\LecturerNews.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\LecturerNews.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\LecturerNews.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\LecturerNews.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAAArwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:37:30.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "CreatePartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\CreatePartial.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\CreatePartial.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\CreatePartial.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\CreatePartial.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABoAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:25:35.693Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\NewsArticles\\Index.cshtml.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-27T08:24:51.285Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "EditProfile.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\EditProfile.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\EditProfile.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\EditProfile.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\EditProfile.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAEBVwCMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:05.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "EditPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\EditPartial.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\EditPartial.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\EditPartial.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\EditPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwBkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:43:41.682Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "NewDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:14:19.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Details.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Details.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Details.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Details.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAAAjwCQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:03.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:12:49.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Delete.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Delete.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:00.089Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "NewDetails.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Reports\\NewDetails.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:44:27.913Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:10.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBZwBsAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:12.387Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Category.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\Category.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Model\\Category.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\Category.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Model\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:12:13.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Logout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:26:13.487Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Reports\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Reports\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Reports\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T07:14:18.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Login.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:14:44.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Logout.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\SystemAccounts\\Logout.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T07:15:01.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "IEntity.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\IEntity.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Model\\IEntity.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\IEntity.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Model\\IEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:12:23.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "SystemAccount.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\SystemAccount.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Model\\SystemAccount.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\SystemAccount.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Model\\SystemAccount.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:12:35.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:30:46.7Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-06-12T06:48:59.06Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:30:38.752Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\_ViewStart.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:31:27.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Categories\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Categories\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Categories\\Index.cshtml",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Categories\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-12T06:35:45.686Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Pages\\Index.cshtml.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Pages\\Index.cshtml.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Pages\\Index.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:31:41.795Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Tag.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\Tag.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Model\\Tag.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\Tag.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Model\\Tag.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:12:38.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "NewsArticle.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\NewsArticle.cs",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\Model\\NewsArticle.cs",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\Model\\NewsArticle.cs",
+              "RelativeToolTip": "WebAppRazorPage\\Model\\NewsArticle.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T06:12:26.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "signalr.js",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\microsoft-signalr\\signalr.js",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\wwwroot\\microsoft-signalr\\signalr.js",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\microsoft-signalr\\signalr.js",
+              "RelativeToolTip": "WebAppRazorPage\\wwwroot\\microsoft-signalr\\signalr.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAoAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-06-12T06:11:16.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "WebAppRazorPage\\wwwroot\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\ACER\\Desktop\\ASM02\\FUNewsManagementFE\\WebAppRazorPage\\wwwroot\\Properties\\launchSettings.json",
+              "RelativeToolTip": "WebAppRazorPage\\wwwroot\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-06-12T02:06:16.595Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
